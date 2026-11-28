@@ -23,7 +23,7 @@ See [./hosts](./hosts) for details of each host.
 | **Color scheme** | [Osaka Jade][osaka-jade] |
 | **Network management** | [NetworkManager][NetworkManager] |
 | **System resource monitor** | [btop][btop] / Mission Center |
-| **File manager** | [Nemo][Nemo] / [Thunar][Thunar] |
+| **File manager** | [Luciole][Luciole] / [Nemo][Nemo] |
 | **Shell** | [Nushell][Nushell] + [Starship][Starship] |
 | **Editors / IDE** | [Zed][Zed] / [Neovim][Neovim] / [Rider][Rider] |
 | **Screenshot** | grim + slurp + [Satty][Satty] |
@@ -39,8 +39,8 @@ See [./hosts](./hosts) for details of each host.
 [osaka-jade]: ./vars/themes/osaka-jade.nix
 [NetworkManager]: https://wiki.gnome.org/Projects/NetworkManager
 [btop]: https://github.com/aristocratos/btop
+[Luciole]: https://github.com/noctalia-dev/luciole
 [Nemo]: https://github.com/linuxmint/nemo
-[Thunar]: https://gitlab.xfce.org/xfce/thunar
 [Nushell]: https://www.nushell.sh/
 [Starship]: https://github.com/starship/starship
 [Zed]: https://zed.dev/

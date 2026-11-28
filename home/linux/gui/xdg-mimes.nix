@@ -7,7 +7,7 @@ let
     image = [ "imv-dir.desktop" ];
     audio = [ "mpv.desktop" ];
     video = [ "mpv.desktop" ];
-    directory = [ "nemo.desktop" ];
+    directory = [ "dev.noctalia.luciole.desktop" ];
     document = [ "writer.desktop" ];
     spreadsheet = [ "calc.desktop" ];
     presentation = [ "impress.desktop" ];

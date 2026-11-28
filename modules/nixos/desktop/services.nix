@@ -25,13 +25,4 @@
 
     # openssh is configured in modules/nixos/base/ssh.nix — do not duplicate here
   };
-
-  # File manager
-  programs.thunar = {
-    enable = true;
-    plugins = with pkgs; [
-      thunar-archive-plugin
-      thunar-volman
-    ];
-  };
 }

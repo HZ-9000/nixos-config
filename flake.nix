@@ -45,12 +45,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # noctalia and vicinae deliberately keep their own nixpkgs: their cachix
-    # binaries are built against it, so following ours would mean cache misses
-    # and local builds.
+    # noctalia, luciole and vicinae deliberately keep their own nixpkgs: their
+    # cachix binaries are built against it, so following ours would mean cache
+    # misses and local builds.
     noctalia = {
       # The cachix branch tracks the latest upstream revision with binaries available.
       url = "github:noctalia-dev/noctalia/cachix";
+    };
+
+    # Noctalia's file manager. Shares the noctalia.cachix.org cache, so no new
+    # substituter is needed.
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
     };
 
     haumea = {

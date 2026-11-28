@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 {
   xdg.terminal-exec = {
     enable = true;
@@ -36,15 +41,22 @@
           "gtk"
           "gnome"
         ];
+        # ...except the Open/Save dialogs, which Luciole serves (see
+        # home/linux/gui/luciole.nix); gtk stays as the fallback.
+        "org.freedesktop.impl.portal.FileChooser" = [
+          "luciole"
+          "gtk"
+        ];
       };
     };
 
     xdgOpenUsePortal = true;
 
     # ls /run/current-system/sw/share/xdg-desktop-portal/portals/
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk # for provides file picker / OpenURI
-      xdg-desktop-portal-gnome # for screensharing
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default # file picker
+      pkgs.xdg-desktop-portal-gtk # OpenURI, file picker fallback
+      pkgs.xdg-desktop-portal-gnome # for screensharing
     ];
   };
 

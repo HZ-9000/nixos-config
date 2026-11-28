@@ -14,8 +14,10 @@ binds {
     Mod+Shift+Escape { spawn-sh "noctalia msg panel-toggle session"; }
     Ctrl+Alt+L { spawn-sh "noctalia msg session lock"; }
     Mod+X { toggle-column-tabbed-display; }
-    Mod+E { spawn "nemo"; }
-    Alt+E { spawn-sh "nemo --new-window"; }
+    // Every `luciole` launch opens a window in the one shared process.
+    Mod+E { spawn "luciole"; }
+    // nemo is kept as a fallback file manager (home/linux/gui/nemo.nix).
+    Alt+E { spawn "nemo"; }
     Mod+Shift+B { spawn-sh "noctalia msg bar-toggle"; }
     Mod+C { spawn-sh "wl-color-picker clipboard"; }
     Mod+W { spawn-sh "noctalia msg panel-toggle wallpaper"; }
