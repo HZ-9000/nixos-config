@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 {
   xdg.terminal-exec = {
     enable = true;
@@ -36,16 +41,38 @@
           "gtk"
           "gnome"
         ];
+        # ...except the Open/Save dialogs, which Luciole serves (see
+        # home/linux/gui/luciole.nix); gtk stays as the fallback.
+        "org.freedesktop.impl.portal.FileChooser" = [
+          "luciole"
+          "gtk"
+        ];
       };
     };
 
     xdgOpenUsePortal = true;
 
     # ls /run/current-system/sw/share/xdg-desktop-portal/portals/
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk # for provides file picker / OpenURI
-      xdg-desktop-portal-gnome # for screensharing
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default # file picker
+      pkgs.xdg-desktop-portal-gtk # OpenURI, file picker fallback
+      pkgs.xdg-desktop-portal-gnome # for screensharing
     ];
+  };
+
+  # Having Luciole behind the FileChooser portal is only half the job: each
+  # toolkit decides for itself whether to ask the portal for Open/Save at all.
+  #   - GTK 3 bypasses the portal unless GTK_USE_PORTAL is set.
+  #   - Qt 5/6 need the xdgdesktopportal platform theme. It overrides only the
+  #     file dialog and chains everything else (style, palette, fonts) to the
+  #     session's real theme, so it does not fight ../../../home/linux/gui/gtk.nix.
+  #     Matters for the Qt apps in home/linux/gui/packages/gui.nix: obs-studio,
+  #     audacity, rpi-imager.
+  #   - GTK 4 (>= 4.14) and Chromium/Electron already prefer the portal on their
+  #     own; GTK 4 only has an opt-out (GDK_DISABLE=portals).
+  environment.sessionVariables = {
+    GTK_USE_PORTAL = "1";
+    QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
   };
 
   systemd.user.services.xdg-desktop-portal = {
