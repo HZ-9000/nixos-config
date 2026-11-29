@@ -400,10 +400,10 @@
     "nixos-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1794414361,
-        "narHash": "sha256-ZHrF2P4Rf2VWE53eaujS36Ee6STZCNRZg41fqAdvsgA=",
+        "lastModified": 1794768401,
+        "narHash": "sha256-xuT47B00wfPAQqBL6SGtlSkWJsLiVpqKr0G90VRgloo=",
         "ref": "refs/heads/main",
-        "rev": "995c2ea7bc7d75dd2c3be1ba7159a23c1e181925",
+        "rev": "b81be7229f2c2b2649a8095cf313708daefc8ca6",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/HZ-9000/nixos-secrets.git"

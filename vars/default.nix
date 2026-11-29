@@ -12,10 +12,10 @@ _: {
 
   # Public keys allowed to ssh in as root and ${username}. Must be non-empty
   # before deploying the k8s nodes: they have no password login at all.
-  mainSshAuthorizedKeys = [ 
+  mainSshAuthorizedKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINpbtnWX4Fm6eN78pNoofHbwr7vIS2/HLRMMhJ+tAgYV main"
   ];
-  secondaryAuthorizedKeys = [ 
+  secondaryAuthorizedKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOI3qImqNQnvJpw2XNZHlmKSUQUxuSqALGmQ/TrmdQNg secondary"
   ];
 

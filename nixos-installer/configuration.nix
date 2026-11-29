@@ -1,4 +1,9 @@
-{ lib, pkgs, myvars, ... }:
+{
+  lib,
+  pkgs,
+  myvars,
+  ...
+}:
 let
   # No agenix here: the host's age identity doesn't exist yet on a fresh install.
   # Both accounts read a hash written by hand during install (/ is tmpfs, so it

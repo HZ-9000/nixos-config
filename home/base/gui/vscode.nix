@@ -10,7 +10,8 @@
         (builtins.replaceStrings
           [ "resources/app/node_modules/@vscode/ripgrep/bin/rg" ]
           [ "resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
-          old.postPatch)
+          old.postPatch
+        )
 
         + ''
           chmod +x resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign

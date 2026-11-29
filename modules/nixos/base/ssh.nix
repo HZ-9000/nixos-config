@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   # Secure by default: firewall ON everywhere unless a host explicitly disables it.
   networking.firewall.enable = lib.mkDefault true;
@@ -43,12 +48,11 @@
 
   # Add terminfo entries for the terminals actually used in this flake.
   # https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/config/terminfo.nix
-  environment.systemPackages =
-    map (x: x.terminfo) (
-      with pkgs.pkgsBuildBuild;
-      [
-        ghostty
-        kitty
-      ]
-    );
+  environment.systemPackages = map (x: x.terminfo) (
+    with pkgs.pkgsBuildBuild;
+    [
+      ghostty
+      kitty
+    ]
+  );
 }
